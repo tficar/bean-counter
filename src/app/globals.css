@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
+/* Specialty coffee bag: warm espresso ground, cream ink, one caramel accent.
+   Dark-only on purpose — brown reads as intentional in the dark and muddy in the light. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --espresso: #16100c;
+  --grounds: #1e1611;
+  --raised: #291f18;
+  --edge: #3a2c22;
+  --cream: #f3e9dd;
+  --milk: #fffbf5;
+  --muted: #a08d7b;
+  --faint: #6e5d4f;
+  --caramel: #cd8b3f;
+  --crema: #e9b878;
+  --burnt: #8a4b2a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-espresso: var(--espresso);
+  --color-grounds: var(--grounds);
+  --color-raised: var(--raised);
+  --color-edge: var(--edge);
+  --color-cream: var(--cream);
+  --color-milk: var(--milk);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-caramel: var(--caramel);
+  --color-crema: var(--crema);
+  --color-burnt: var(--burnt);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-karla);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--espresso);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--espresso);
+  color: var(--cream);
+  /* Roasted-paper grain over a faint bloom, so the flats aren't dead. */
+  background-image: radial-gradient(
+      ellipse 90% 55% at 50% -15%,
+      color-mix(in oklab, var(--burnt) 26%, transparent),
+      transparent 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+/* Fraunces carries an optical-size and a "wonk" axis. Leaning on both is what keeps
+   headings from reading like a default serif. */
+.font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+  letter-spacing: -0.021em;
+}
+
+/* Scores are data — they get the mono and line up in a column. */
+.tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 1;
+}
+
+::selection {
+  background: var(--caramel);
+  color: var(--espresso);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--crema);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet ships light chrome; drag it into the espresso theme. */
+.leaflet-container {
+  background: var(--grounds);
+  font-family: var(--font-sans), sans-serif;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  /* Espresso, the darkest tone, so the light-brown score reads against it. */
+  background: var(--espresso);
+  color: var(--cream);
+  border: 1px solid var(--edge);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.6);
+}
+.leaflet-popup-content {
+  margin: 0;
+}
+.map-popup {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 9px 13px;
+  text-decoration: none;
+}
+.map-popup-name {
+  font-family: var(--font-display), serif;
+  font-size: 15px;
+  color: var(--cream);
+}
+.map-popup-score {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 14px;
+}
+.leaflet-bar a,
+.leaflet-control-attribution {
+  background: var(--raised) !important;
+  color: var(--muted) !important;
+  border-color: var(--edge) !important;
+}
+.leaflet-bar a:hover {
+  background: var(--edge) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--caramel) !important;
+}
+
+/* Rating sliders. The track carries the same warm ramp as the category bars, so the
+   number you're dialling in is already the colour it will be on the card.
+   --fill and --fill-color are set per-slider from the component. */
+.score-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.score-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--fill-color) var(--fill),
+    color-mix(in oklab, var(--edge) 70%, transparent) var(--fill)
+  );
+}
+
+.score-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7.5px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--espresso);
+  box-shadow: 0 1px 7px rgb(0 0 0 / 0.55);
+  transition: transform 0.15s ease;
+}
+
+.score-slider:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.score-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--fill-color) var(--fill),
+    color-mix(in oklab, var(--edge) 70%, transparent) var(--fill)
+  );
+}
+
+.score-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--espresso);
+  box-shadow: 0 1px 7px rgb(0 0 0 / 0.55);
+}
+
+/* One orchestrated arrival beats scattered micro-interactions: rows settle in,
+   staggered by --i, and the bars pour outward just behind them. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.settle {
+  animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes pour {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.pour {
+  transform-origin: left;
+  animation: pour 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(180ms + var(--i, 0) * 45ms);
 }
