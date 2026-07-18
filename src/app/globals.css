@@ -94,9 +94,12 @@ body {
   background: var(--grounds);
   font-family: var(--font-sans), sans-serif;
 }
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  /* Espresso, the darkest tone, so the light-brown score reads against it. */
+/* Scoped under .leaflet-container to outrank Leaflet's own
+   `.leaflet-popup-content-wrapper { background: white }`. leaflet.css is imported by
+   the map component and lands after this file, so a bare class selector would lose on
+   source order alone. Espresso is the darkest tone, so the light-brown score reads. */
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
   background: var(--espresso);
   color: var(--cream);
   border: 1px solid var(--edge);
